@@ -1,0 +1,2465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="Lentera Sumur: game horor petualangan 5 bab. Jelajahi rumah tua, kumpulkan lentera, hadapi bayangan yang mengikuti langkahmu.">
+<meta name="author" content="Studio Sumur Tua">
+<meta name="theme-color" content="#0a0e0d">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lentera Sumur">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="game">
+<meta property="og:title" content="Lentera Sumur — Horor Petualangan 5 Bab">
+<meta property="og:description" content="Lima malam, satu rumah, dan sesuatu di dalam sumur yang menunggu kau turun.">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="Studio Sumur Tua">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lentera Sumur — Horor Petualangan 5 Bab">
+<meta name="twitter:description" content="Lima malam, satu rumah, dan sesuatu di dalam sumur yang menunggu kau turun.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e0d'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23c9a227'/%3E%3Crect x='14' y='18' width='4' height='9' fill='%236b6f5a'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e0d'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23c9a227'/%3E%3Crect x='14' y='18' width='4' height='9' fill='%236b6f5a'/%3E%3C/svg%3E">
+<title>Lentera Sumur — Horor Petualangan 5 Bab</title>
+<style>
+  :root {
+    --ink: oklch(0.13 0.012 160);
+    --ink-2: oklch(0.18 0.014 160);
+    --ink-3: oklch(0.24 0.016 160);
+    --bone: oklch(0.88 0.02 90);
+    --bone-dim: oklch(0.68 0.018 90);
+    --bone-faint: oklch(0.46 0.014 90);
+    --flame: oklch(0.78 0.13 85);
+    --flame-deep: oklch(0.58 0.12 60);
+    --blood: oklch(0.52 0.16 25);
+    --moss: oklch(0.52 0.06 150);
+    --shadow: oklch(0.30 0.05 280);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", serif;
+    --font-body: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --font-mono: "SF Mono", "Cascadia Mono", "Roboto Mono", "Courier New", monospace;
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    height: 100%;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--ink);
+    color: var(--bone);
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    position: relative;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  @supports (height: 100dvh) {
+    body { height: 100dvh; }
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-height: 44px;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--flame);
+    outline-offset: 3px;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* APP SHELL */
+  #app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: calc(var(--s5) + var(--safe-top)) calc(var(--s5) + var(--safe-right)) calc(var(--s5) + var(--safe-bottom)) calc(var(--s5) + var(--safe-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .screen.active { display: flex; }
+
+  /* ===== MENU ===== */
+  #menu-screen {
+    justify-content: center;
+    align-items: flex-start;
+    background: radial-gradient(ellipse at 30% 20%, oklch(0.18 0.02 150) 0%, var(--ink) 60%);
+  }
+
+  .menu-hero {
+    max-width: 720px;
+    width: 100%;
+    animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .menu-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--flame);
+    margin-bottom: var(--s4);
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+  }
+  .menu-eyebrow::before {
+    content: "";
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--flame);
+  }
+
+  .menu-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 9vw, 5.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    color: var(--bone);
+    margin-bottom: var(--s5);
+    text-wrap: balance;
+  }
+  .menu-title em {
+    font-style: italic;
+    color: var(--flame);
+    font-weight: 400;
+  }
+
+  .menu-sub {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--bone-dim);
+    max-width: 46ch;
+    margin-bottom: var(--s7);
+  }
+
+  .menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    max-width: 380px;
+    width: 100%;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    padding: var(--s4) var(--s5);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink-3);
+    background: var(--ink-2);
+    color: var(--bone);
+    transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    min-height: 56px;
+  }
+  .btn:hover { background: var(--ink-3); border-color: var(--bone-faint); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary {
+    background: var(--flame);
+    color: var(--ink);
+    border-color: var(--flame);
+    font-weight: 700;
+  }
+  .btn.primary:hover { background: var(--flame-deep); border-color: var(--flame-deep); }
+  .btn .kbd-hint {
+    font-size: 0.6875rem;
+    opacity: 0.55;
+    letter-spacing: 0.14em;
+  }
+  .btn.primary .kbd-hint { opacity: 0.7; }
+  .btn.ghost { background: transparent; }
+
+  .menu-footer {
+    margin-top: auto;
+    padding-top: var(--s7);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+  }
+
+  /* ===== GAME SCREEN ===== */
+  #game-screen {
+    padding: 0;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  #canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+  }
+
+  #game-canvas {
+    display: block;
+    background: var(--ink);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  /* HUD */
+  #hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: calc(var(--s3) + var(--safe-top)) calc(var(--s4) + var(--safe-right)) var(--s3) calc(var(--s4) + var(--safe-left));
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--s3);
+    pointer-events: none;
+    z-index: 10;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hud-block {
+    background: oklch(0.13 0.012 160 / 0.78);
+    border: 1px solid var(--ink-3);
+    padding: var(--s2) var(--s3);
+    min-width: 0;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .hud-label {
+    color: var(--bone-faint);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    margin-bottom: 2px;
+  }
+  .hud-value {
+    color: var(--flame);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .hud-value.sanity { color: var(--moss); }
+  .hud-value.sanity.low { color: var(--blood); }
+
+  #hud-center {
+    text-align: center;
+    flex: 1;
+    max-width: 50%;
+  }
+
+  /* TOUCH CONTROLS */
+  #touch-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0 calc(var(--s5) + var(--safe-right)) calc(var(--s5) + var(--safe-bottom)) calc(var(--s5) + var(--safe-left));
+    display: none;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 10;
+    gap: var(--s4);
+  }
+  #touch-controls.visible { display: flex; }
+
+  #joystick {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: oklch(0.18 0.014 160 / 0.6);
+    border: 1px solid var(--ink-3);
+    pointer-events: auto;
+    touch-action: none;
+    flex-shrink: 0;
+    margin-left: 20px;
+  }
+  #joystick-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--flame);
+    opacity: 0.85;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    box-shadow: 0 0 16px oklch(0.78 0.13 85 / 0.4);
+  }
+
+  #touch-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    pointer-events: auto;
+    flex-shrink: 0;
+  }
+  .touch-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: oklch(0.18 0.014 160 / 0.75);
+    border: 1px solid var(--ink-3);
+    color: var(--bone);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 120ms ease, transform 120ms ease;
+  }
+  .touch-btn:active,
+  .touch-btn.active { background: var(--flame); color: var(--ink); transform: scale(0.94); }
+  .touch-btn svg { width: 26px; height: 26px; pointer-events: none; }
+
+  /* TOP CONTROLS */
+  #top-controls {
+    position: absolute;
+    top: calc(var(--s3) + var(--safe-top));
+    right: calc(var(--s4) + var(--safe-right));
+    display: flex;
+    gap: var(--s2);
+    z-index: 20;
+    pointer-events: auto;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: oklch(0.13 0.012 160 / 0.78);
+    border: 1px solid var(--ink-3);
+    color: var(--bone-dim);
+    touch-action: manipulation;
+    transition: color 150ms ease, background 150ms ease;
+  }
+  .icon-btn:hover { color: var(--flame); background: var(--ink-2); }
+  .icon-btn svg { width: 20px; height: 20px; pointer-events: none; }
+  .icon-btn[aria-pressed="true"] { color: var(--flame); border-color: var(--flame-deep); }
+
+  /* OVERLAY (pause, gameover, chapter intro) */
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: oklch(0.10 0.01 160 / 0.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--s5) + var(--safe-top)) calc(var(--s5) + var(--safe-right)) calc(var(--s5) + var(--safe-bottom)) calc(var(--s5) + var(--safe-left));
+    z-index: 100;
+    text-align: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .overlay.active { display: flex; }
+  .overlay-card {
+    max-width: 520px;
+    width: 100%;
+    animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .overlay h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 3rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--s4);
+    color: var(--bone);
+    text-wrap: balance;
+  }
+  .overlay h2 em { color: var(--flame); font-style: italic; }
+  .overlay p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--bone-dim);
+    margin-bottom: var(--s5);
+    max-width: 46ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .overlay .overlay-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    max-width: 320px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .overlay .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: var(--s5);
+    margin-bottom: var(--s5);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .overlay .stat-item { text-align: center; }
+  .overlay .stat-item .v {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--flame);
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+  }
+
+  /* SETTINGS PANEL */
+  .settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--ink-3);
+    gap: var(--s3);
+    text-align: left;
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-label {
+    font-size: 0.9375rem;
+    color: var(--bone);
+  }
+  .settings-label small {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    color: var(--bone-faint);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .toggle {
+    width: 52px;
+    height: 30px;
+    border-radius: 15px;
+    background: var(--ink-3);
+    border: 1px solid var(--ink-3);
+    position: relative;
+    transition: background 150ms ease;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--bone-dim);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms ease;
+  }
+  .toggle[aria-checked="true"] { background: var(--flame-deep); }
+  .toggle[aria-checked="true"]::after { transform: translateX(22px); background: var(--flame); }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    width: 100%;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--ink-3);
+    border-radius: 2px;
+    outline: none;
+    touch-action: manipulation;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--flame);
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--flame);
+    border: none;
+    cursor: pointer;
+  }
+
+  .segmented {
+    display: flex;
+    border: 1px solid var(--ink-3);
+    flex-shrink: 0;
+  }
+  .segmented button {
+    padding: var(--s2) var(--s3);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    min-height: 40px;
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--flame);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* HOW TO PLAY */
+  .help-list {
+    text-align: left;
+    max-width: 480px;
+    margin: 0 auto var(--s5);
+  }
+  .help-list li {
+    list-style: none;
+    display: flex;
+    gap: var(--s3);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--ink-3);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--bone-dim);
+  }
+  .help-list li:last-child { border-bottom: none; }
+  .help-list .k {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--flame);
+    min-width: 96px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* ROTATE OVERLAY */
+  #rotate-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--ink);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    padding: var(--s5);
+    text-align: center;
+  }
+  #rotate-overlay.visible { display: flex; }
+  #rotate-overlay svg {
+    width: 64px;
+    height: 64px;
+    color: var(--flame);
+    margin-bottom: var(--s5);
+    animation: rotateHint 2s ease-in-out infinite;
+  }
+  #rotate-overlay h2 {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    margin-bottom: var(--s3);
+  }
+  #rotate-overlay p {
+    color: var(--bone-dim);
+    max-width: 32ch;
+    font-size: 0.9375rem;
+  }
+
+  /* ONBOARDING */
+  #onboarding {
+    position: fixed;
+    inset: 0;
+    background: oklch(0.10 0.01 160 / 0.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: calc(var(--s5) + var(--safe-top)) calc(var(--s5) + var(--safe-right)) calc(var(--s5) + var(--safe-bottom)) calc(var(--s5) + var(--safe-left));
+    z-index: 10000;
+    text-align: center;
+  }
+  #onboarding.active { display: flex; }
+  .onboard-step {
+    max-width: 420px;
+    animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .onboard-step .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.28em;
+    color: var(--flame);
+    margin-bottom: var(--s3);
+    text-transform: uppercase;
+  }
+  .onboard-step h2 {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    line-height: 1.1;
+    margin-bottom: var(--s3);
+    color: var(--bone);
+  }
+  .onboard-step p {
+    color: var(--bone-dim);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: var(--s5);
+  }
+  .onboard-dots {
+    display: flex;
+    gap: var(--s2);
+    justify-content: center;
+    margin-bottom: var(--s5);
+  }
+  .onboard-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .onboard-dots span.active { background: var(--flame); }
+
+  /* ERROR BANNER */
+  #error-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--blood);
+    color: var(--bone);
+    padding: calc(var(--s3) + var(--safe-top)) var(--s4) var(--s3);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    z-index: 10001;
+    display: none;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+  #error-banner.visible { display: block; }
+
+  /* SHAKE */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes rotateHint {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+  .shake { animation: shake 300ms ease; }
+
+  /* PREFERS REDUCED MOTION */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    #rotate-overlay svg { animation: none; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .menu-title { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+    .menu-sub { font-size: 1rem; }
+    .screen { padding: calc(var(--s4) + var(--safe-top)) calc(var(--s4) + var(--safe-right)) calc(var(--s4) + var(--safe-bottom)) calc(var(--s4) + var(--safe-left)); }
+    #joystick { width: 104px; height: 104px; margin-left: 20px; }
+    #joystick-knob { width: 42px; height: 42px; }
+    .touch-btn { width: 58px; height: 58px; }
+    .overlay h2 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+    .help-list .k { min-width: 76px; font-size: 0.625rem; }
+  }
+
+  @media (min-width: 769px) {
+    #touch-controls.visible { display: none; }
+    .screen { padding-left: max(var(--s6), calc((100% - 960px) / 2)); padding-right: max(var(--s6), calc((100% - 960px) / 2)); }
+  }
+
+  @media (orientation: landscape) and (max-height: 500px) {
+    .menu-title { font-size: clamp(2rem, 6vw, 3rem); }
+    .menu-sub { margin-bottom: var(--s5); }
+    .overlay h2 { font-size: 1.75rem; margin-bottom: var(--s2); }
+    .overlay p { margin-bottom: var(--s3); font-size: 0.9375rem; }
+    #joystick { width: 96px; height: 96px; }
+    .touch-btn { width: 52px; height: 52px; }
+  }
+
+  /* UTILITY */
+  .hidden { display: none !important; }
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+  }
+  input[type="text"], textarea {
+    user-select: text;
+    -webkit-user-select: text;
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<div id="error-banner" role="alert" aria-live="assertive"></div>
+
+<div id="rotate-overlay" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="5" y="2" width="14" height="20" rx="2"/>
+    <line x1="12" y1="18" x2="12.01" y2="18"/>
+    <path d="M2 12a10 10 0 0 1 10-10" opacity="0.4"/>
+    <path d="M22 12a10 10 0 0 1-10 10" opacity="0.4"/>
+  </svg>
+  <h2>Putar perangkat</h2>
+  <p>Lentera Sumur lebih nyaman dimainkan dalam posisi mendatar. Putar HP-mu untuk masuk ke rumah.</p>
+</div>
+
+<div id="onboarding" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+  <div class="onboard-step" id="onboard-step-1">
+    <div class="step-num">Langkah 1 dari 3</div>
+    <h2 id="onboard-title">Kau kembali ke rumah yang kau tinggalkan.</h2>
+    <p>Lima malam. Satu sumur di belakang. Setiap malam lentera di sudut ruangan padam satu per satu. Temukan lenteranya sebelum gelap menyelesaikan pekerjaannya.</p>
+    <div class="onboard-dots"><span class="active"></span><span></span><span></span></div>
+    <div class="overlay-actions">
+      <button class="btn primary" data-onboard="next">Lanjut <span class="kbd-hint">Enter</span></button>
+      <button class="btn ghost" data-onboard="skip">Lewati petunjuk</button>
+    </div>
+  </div>
+  <div class="onboard-step hidden" id="onboard-step-2">
+    <div class="step-num">Langkah 2 dari 3</div>
+    <h2>Bergerak pelan. Jangan menyalakan semua lentera sekaligus.</h2>
+    <p>Gunakan WASD atau panah untuk berjalan. Di HP, sentuh joystick di kiri dan tombol aksi di kanan. Tekan E untuk mengambil lentera. Lentera menerangi sekitarmu — tapi juga memanggil sesuatu.</p>
+    <div class="onboard-dots"><span></span><span class="active"></span><span></span></div>
+    <div class="overlay-actions">
+      <button class="btn primary" data-onboard="next">Lanjut</button>
+      <button class="btn ghost" data-onboard="skip">Lewati petunjuk</button>
+    </div>
+  </div>
+  <div class="onboard-step hidden" id="onboard-step-3">
+    <div class="step-num">Langkah 3 dari 3</div>
+    <h2>Bayangan mengikuti cahaya. Jangan biarkan ia menyentuhmu.</h2>
+    <p>Setiap lentera yang kau ambil menambah terang, tetapi juga menambah kecepatan bayangan. Jika kewarasanmu habis, malam berakhir. Tekan ESC atau P untuk jeda kapan saja. Mute dengan M. Selamat datang kembali.</p>
+    <div class="onboard-dots"><span></span><span></span><span class="active"></span></div>
+    <div class="overlay-actions">
+      <button class="btn primary" data-onboard="finish">Masuk ke rumah</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- MENU SCREEN -->
+  <section id="menu-screen" class="screen active" aria-label="Menu utama">
+    <div class="menu-hero">
+      <div class="menu-eyebrow">Horor Petualangan · 5 Bab</div>
+      <h1 class="menu-title">Lentera<br><em>Sumur</em></h1>
+      <p class="menu-sub">Kau pulang ke rumah warisan ibumu. Di belakang, sumur yang dulu kau tutup dengan papan. Malam pertama, lentera di ruang tamu padam sendiri. Kau harus turun — atau tinggal dan biarkan rumah menelanmu.</p>
+      <div class="menu-actions">
+        <button class="btn primary" id="btn-start">Mulai Malam Pertama <span class="kbd-hint">Enter</span></button>
+        <button class="btn" id="btn-continue">Lanjutkan <span class="kbd-hint" id="continue-chapter">Bab 1</span></button>
+        <button class="btn" id="btn-howtoplay">Cara Bermain</button>
+        <button class="btn" id="btn-settings-menu">Pengaturan</button>
+      </div>
+      <div class="menu-footer" aria-live="polite">
+        <span id="menu-status">Belum ada progres tersimpan.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="screen" aria-label="Permainan">
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" draggable="false" aria-label="Area permainan horor" role="img"></canvas>
+    </div>
+
+    <div id="hud" aria-live="polite" aria-atomic="false">
+      <div class="hud-block">
+        <div class="hud-label">Bab</div>
+        <div class="hud-value" id="hud-chapter">1 / 5</div>
+      </div>
+      <div id="hud-center" class="hud-block">
+        <div class="hud-label">Lentera</div>
+        <div class="hud-value" id="hud-lantern">0 / 3</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">Kewarasan</div>
+        <div class="hud-value sanity" id="hud-sanity">100</div>
+      </div>
+    </div>
+
+    <div id="top-controls">
+      <button class="icon-btn" id="btn-pause" aria-label="Jeda permainan" title="Jeda (ESC)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-mute" aria-label="Matikan suara" aria-pressed="false" title="Suara (M)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" class="wave-1"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" class="wave-2"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btn-fullscreen" aria-label="Layar penuh" title="Layar penuh (F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+      </button>
+    </div>
+
+    <div id="touch-controls">
+      <div id="joystick" aria-label="Kontrol gerak" role="application">
+        <div id="joystick-knob"></div>
+      </div>
+      <div id="touch-actions">
+        <button class="touch-btn" id="touch-action-btn" aria-label="Ambil lentera atau berinteraksi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="overlay-card">
+        <h2 id="pause-title">Jeda <em>sejenak</em></h2>
+        <p>Rumah ini tidak kemana-mana. Ambil napas, lalu lanjutkan.</p>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-resume">Lanjutkan <span class="kbd-hint">ESC</span></button>
+          <button class="btn" id="btn-settings-pause">Pengaturan</button>
+          <button class="btn ghost" id="btn-restart-pause">Ulangi Bab</button>
+          <button class="btn ghost" id="btn-exit-pause">Keluar ke Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS OVERLAY -->
+    <div id="settings-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="overlay-card">
+        <h2 id="settings-title">Pengaturan</h2>
+        <div id="settings-body">
+          <div class="settings-row">
+            <div class="settings-label">Musik<small>Ambience rumah</small></div>
+            <button class="toggle" id="toggle-music" role="switch" aria-checked="true" aria-label="Musik"></button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">Efek Suara<small>Langkah, lentera, bayangan</small></div>
+            <button class="toggle" id="toggle-sfx" role="switch" aria-checked="true" aria-label="Efek suara"></button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">Volume<small>Semua audio</small></div>
+            <div class="slider-row">
+              <input type="range" id="volume-slider" min="0" max="100" value="70" aria-label="Volume audio">
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">Kesulitan<small>Kecepatan bayangan</small></div>
+            <div class="segmented" role="group" aria-label="Kesulitan">
+              <button data-diff="easy" aria-pressed="false">Tenang</button>
+              <button data-diff="normal" aria-pressed="true">Normal</button>
+              <button data-diff="hard" aria-pressed="false">Gelap</button>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-label">Getaran<small>Umpan balik sentuh</small></div>
+            <button class="toggle" id="toggle-haptic" role="switch" aria-checked="true" aria-label="Getaran"></button>
+          </div>
+        </div>
+        <div class="overlay-actions" style="margin-top: var(--s5);">
+          <button class="btn primary" id="btn-settings-close">Tutup</button>
+          <button class="btn ghost" id="btn-reset-data">Reset Semua Data</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY OVERLAY -->
+    <div id="help-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="overlay-card">
+        <h2 id="help-title">Cara Bermain</h2>
+        <ul class="help-list">
+          <li><span class="k">WASD / Panah</span><span>Berjalan di dalam rumah. Di HP, gunakan joystick kiri.</span></li>
+          <li><span class="k">E / Space</span><span>Ambil lentera atau buka pintu saat dekat.</span></li>
+          <li><span class="k">ESC / P</span><span>Jeda permainan.</span></li>
+          <li><span class="k">M</span><span>Nyalakan atau matikan suara.</span></li>
+          <li><span class="k">F</span><span>Layar penuh.</span></li>
+          <li><span class="k">R</span><span>Ulangi bab saat ini (dengan konfirmasi).</span></li>
+        </ul>
+        <p>Setiap bab meminta tiga lentera. Lentera menerangi jalan, tetapi bayangan bergerak lebih cepat setiap kali lentera menyala. Kewarasan berkurang saat bayangan dekat; jika habis, malam berakhir dan kau mengulang bab.</p>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-help-close">Mengerti</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER INTRO OVERLAY -->
+    <div id="chapter-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="chapter-title">
+      <div class="overlay-card">
+        <div class="step-num" style="font-family:var(--font-mono);font-size:0.6875rem;letter-spacing:0.28em;color:var(--flame);margin-bottom:var(--s3);text-transform:uppercase;" id="chapter-num">Bab 1</div>
+        <h2 id="chapter-title">Malam <em>Pertama</em></h2>
+        <p id="chapter-desc">Rumah berbau kayu basah. Lentera di ruang tamu sudah padam. Kau menyalakan korek, dan melihat tiga lentera tergantung di sudut-sudut yang seharusnya kosong.</p>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-chapter-start">Masuk <span class="kbd-hint">Enter</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER OVERLAY -->
+    <div id="gameover-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+      <div class="overlay-card">
+        <h2 id="gameover-title">Gelap <em>Menang</em></h2>
+        <p>Kewarasanmu habis. Rumah menutup pintu, dan kau mendengar suara air dari sumur. Coba lagi — lentera masih ada di tempat yang sama.</p>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-retry">Coba Lagi</button>
+          <button class="btn ghost" id="btn-gameover-menu">Kembali ke Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WIN OVERLAY -->
+    <div id="win-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="overlay-card">
+        <h2 id="win-title">Malam <em>Selesai</em></h2>
+        <p>Kau mengumpulkan semua lentera. Sumur di belakang rumah tertutup rapat. Untuk malam ini, kau bisa tidur.</p>
+        <div class="stats-row">
+          <div class="stat-item">Waktu<span class="v" id="win-time">00:00</span></div>
+          <div class="stat-item">Kewarasan<span class="v" id="win-sanity">100</span></div>
+          <div class="stat-item">Lentera<span class="v" id="win-lanterns">3</span></div>
+        </div>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-next-chapter">Bab Selanjutnya</button>
+          <button class="btn ghost" id="btn-win-menu">Kembali ke Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENDING OVERLAY (setelah bab 5) -->
+    <div id="ending-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="ending-title">
+      <div class="overlay-card">
+        <h2 id="ending-title">Sumur <em>Ditutup</em></h2>
+        <p>Lima malam. Kau berhasil menutup sumur dengan lentera terakhir. Di pagi kelima, kau melihat bayanganmu di air sumur — dan ia tersenyum sebelum menghilang. Kau meninggalkan rumah itu, dan tidak pernah kembali.</p>
+        <div class="stats-row">
+          <div class="stat-item">Total Waktu<span class="v" id="ending-time">00:00</span></div>
+          <div class="stat-item">Sisa Kewarasan<span class="v" id="ending-sanity">100</span></div>
+        </div>
+        <div class="overlay-actions">
+          <button class="btn primary" id="btn-ending-menu">Kembali ke Menu</button>
+          <button class="btn ghost" id="btn-ending-restart">Mulai dari Bab 1</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ============================================================
+  // KONSTANTA
+  // ============================================================
+  const STORAGE_KEY = 'lentera_sumur_v1_state';
+  const SETTINGS_KEY = 'lentera_sumur_v1_settings';
+  const ONBOARD_KEY = 'lentera_sumur_v1_onboarded';
+  const TOTAL_CHAPTERS = 5;
+  const LANTERNS_PER_CHAPTER = 3;
+  const TILE = 32;
+  const PLAYER_RADIUS = 10;
+  const LANTERN_RADIUS = 12;
+  const SHADOW_RADIUS = 14;
+  const INTERACT_RANGE = 40;
+  const MAX_DT = 0.05;
+  const PLAYER_SPEED = 110;
+  const SANITY_MAX = 100;
+  const SANITY_DRAIN_NEAR = 8;
+  const SANITY_DRAIN_FAR = 1.5;
+  const SANITY_REGEN = 2;
+  const SHADOW_BASE_SPEED = 42;
+  const SHADOW_SPEED_PER_LANTERN = 14;
+  const LIGHT_RADIUS_BASE = 130;
+  const LIGHT_RADIUS_PER_LANTERN = 38;
+  const HAPTIC_MS = 12;
+  const VIBRATE_ENABLED_DEFAULT = true;
+
+  const CHAPTERS = [
+    { num: 1, title: 'Malam Pertama', desc: 'Rumah berbau kayu basah. Lentera di ruang tamu sudah padam. Kau menyalakan korek, dan melihat tiga lentera tergantung di sudut-sudut yang seharusnya kosong.', w: 14, h: 11 },
+    { num: 2, title: 'Suara dari Lantai Atas', desc: 'Langkah kaki di atas kepala. Kau belum pernah melihat lantai dua rumah ini. Lentera berikutnya berdenyut seperti jantung.', w: 15, h: 12 },
+    { num: 3, title: 'Sumur di Belakang', desc: 'Pintu dapur terbuka sendiri. Di belakang rumah, papan penutup sumur sudah lepas. Kau harus mengambil lentera yang tergantung di atas mulut sumur.', w: 16, h: 12 },
+    { num: 4, title: 'Ruangan yang Tidak Ada', desc: 'Peta rumah di dinding menunjukkan ruangan yang tidak pernah kau lihat. Pintunya ada di ujung lorong — dan hangat saat disentuh.', w: 15, h: 13 },
+    { num: 5, title: 'Lentera Terakhir', desc: 'Semua lampu padam. Hanya lentera terakhir yang tersisa, dan sumur memanggil namamu. Tutup semuanya sebelum fajar.', w: 16, h: 13 }
+  ];
+
+  const DIFFICULTY = {
+    easy: { speedMul: 0.7, drainMul: 0.7 },
+    normal: { speedMul: 1, drainMul: 1 },
+    hard: { speedMul: 1.4, drainMul: 1.3 }
+  };
+
+  // ============================================================
+  // STATE TERPUSAT
+  // ============================================================
+  const State = {
+    screen: 'menu',
+    chapter: 1,
+    unlockedChapter: 1,
+    lanternaCollected: 0,
+    sanity: SANITY_MAX,
+    player: { x: 0, y: 0, vx: 0, vy: 0 },
+    lanterns: [],
+    shadows: [],
+    walls: [],
+    mapW: 14,
+    mapH: 11,
+    running: false,
+    paused: false,
+    gameOver: false,
+    win: false,
+    time: 0,
+    totalTime: 0,
+    lastTimestamp: 0,
+    rafId: 0,
+    keys: {},
+    joystick: { active: false, pointerId: null, baseX: 0, baseY: 0, dx: 0, dy: 0 },
+    touchActionPressed: false,
+    audioCtx: null,
+    audioNodes: {},
+    settings: { music: true, sfx: true, volume: 0.7, difficulty: 'normal', haptic: true, muted: false },
+    onboarded: false,
+    wakeLockSentinel: null,
+    lowFpsCounter: 0,
+    lowFpsTimer: 0,
+    reducedMotion: false,
+    saveAllowed: true,
+    pendingChapterStart: false
+  };
+
+  // ============================================================
+  // DOM REFS
+  // ============================================================
+  const els = {};
+
+  function $(id) { return document.getElementById(id); }
+
+  function cacheDom() {
+    els.menuScreen = $('menu-screen');
+    els.gameScreen = $('game-screen');
+    els.canvas = $('game-canvas');
+    els.ctx = els.canvas ? els.canvas.getContext('2d') : null;
+    els.hudChapter = $('hud-chapter');
+    els.hudLantern = $('hud-lantern');
+    els.hudSanity = $('hud-sanity');
+    els.touchControls = $('touch-controls');
+    els.joystick = $('joystick');
+    els.joystickKnob = $('joystick-knob');
+    els.touchActionBtn = $('touch-action-btn');
+    els.btnPause = $('btn-pause');
+    els.btnMute = $('btn-mute');
+    els.btnFullscreen = $('btn-fullscreen');
+    els.pauseOverlay = $('pause-overlay');
+    els.settingsOverlay = $('settings-overlay');
+    els.helpOverlay = $('help-overlay');
+    els.chapterOverlay = $('chapter-overlay');
+    els.gameoverOverlay = $('gameover-overlay');
+    els.winOverlay = $('win-overlay');
+    els.endingOverlay = $('ending-overlay');
+    els.btnStart = $('btn-start');
+    els.btnContinue = $('btn-continue');
+    els.continueChapter = $('continue-chapter');
+    els.btnHowtoplay = $('btn-howtoplay');
+    els.btnSettingsMenu = $('btn-settings-menu');
+    els.menuStatus = $('menu-status');
+    els.btnResume = $('btn-resume');
+    els.btnSettingsPause = $('btn-settings-pause');
+    els.btnRestartPause = $('btn-restart-pause');
+    els.btnExitPause = $('btn-exit-pause');
+    els.btnSettingsClose = $('btn-settings-close');
+    els.btnResetData = $('btn-reset-data');
+    els.btnHelpClose = $('btn-help-close');
+    els.btnChapterStart = $('btn-chapter-start');
+    els.chapterNum = $('chapter-num');
+    els.chapterTitle = $('chapter-title');
+    els.chapterDesc = $('chapter-desc');
+    els.btnRetry = $('btn-retry');
+    els.btnGameoverMenu = $('btn-gameover-menu');
+    els.btnNextChapter = $('btn-next-chapter');
+    els.btnWinMenu = $('btn-win-menu');
+    els.winTime = $('win-time');
+    els.winSanity = $('win-sanity');
+    els.winLanterns = $('win-lanterns');
+    els.endingTime = $('ending-time');
+    els.endingSanity = $('ending-sanity');
+    els.btnEndingMenu = $('btn-ending-menu');
+    els.btnEndingRestart = $('btn-ending-restart');
+    els.toggleMusic = $('toggle-music');
+    els.toggleSfx = $('toggle-sfx');
+    els.toggleHaptic = $('toggle-haptic');
+    els.volumeSlider = $('volume-slider');
+    els.rotateOverlay = $('rotate-overlay');
+    els.onboarding = $('onboarding');
+    els.errorBanner = $('error-banner');
+    els.diffBtns = document.querySelectorAll('[data-diff]');
+  }
+
+  // ============================================================
+  // UTIL
+  // ============================================================
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+  function dist(x1, y1, x2, y2) { return Math.hypot(x2 - x1, y2 - y1); }
+  function rand(min, max) { return min + Math.random() * (max - min); }
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  function showErrorBanner(msg) {
+    if (!els.errorBanner) return;
+    els.errorBanner.textContent = msg;
+    els.errorBanner.classList.add('visible');
+    clearTimeout(showErrorBanner._t);
+    showErrorBanner._t = setTimeout(function() {
+      els.errorBanner.classList.remove('visible');
+    }, 5000);
+  }
+
+  // ============================================================
+  // AUDIO (WEB AUDIO API)
+  // ============================================================
+  function initAudio() {
+    if (State.audioCtx) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      State.audioCtx = new AC();
+      const master = State.audioCtx.createGain();
+      master.gain.value = State.settings.volume;
+      master.connect(State.audioCtx.destination);
+
+      const musicGain = State.audioCtx.createGain();
+      musicGain.gain.value = State.settings.music ? 0.35 : 0;
+      musicGain.connect(master);
+
+      const sfxGain = State.audioCtx.createGain();
+      sfxGain.gain.value = State.settings.sfx ? 0.6 : 0;
+      sfxGain.connect(master);
+
+      State.audioNodes.master = master;
+      State.audioNodes.music = musicGain;
+      State.audioNodes.sfx = sfxGain;
+
+      // Drone ambience (sine + detune)
+      if (State.audioCtx.createOscillator) {
+        const osc1 = State.audioCtx.createOscillator();
+        osc1.type = 'sine';
+        osc1.frequency.value = 55;
+        const osc2 = State.audioCtx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.value = 57.5;
+        const oscGain = State.audioCtx.createGain();
+        oscGain.gain.value = 0.08;
+        osc1.connect(oscGain);
+        osc2.connect(oscGain);
+        oscGain.connect(musicGain);
+        osc1.start();
+        osc2.start();
+        State.audioNodes.drone1 = osc1;
+        State.audioNodes.drone2 = osc2;
+      }
+    } catch (e) {
+      // audio tidak didukung, game tetap jalan
+    }
+  }
+
+  function resumeAudio() {
+    if (State.audioCtx && State.audioCtx.state === 'suspended') {
+      State.audioCtx.resume().catch(function(){});
+    }
+  }
+
+  function playSfx(type) {
+    if (!State.audioCtx || !State.settings.sfx || State.settings.muted) return;
+    try {
+      const ctx = State.audioCtx;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.connect(g);
+      g.connect(State.audioNodes.sfx);
+      if (type === 'pickup') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, t);
+        osc.frequency.exponentialRampToValueAtTime(880, t + 0.15);
+        g.gain.setValueAtTime(0.3, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        osc.start(t); osc.stop(t + 0.25);
+      } else if (type === 'hurt') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(120, t);
+        osc.frequency.exponentialRampToValueAtTime(60, t + 0.3);
+        g.gain.setValueAtTime(0.25, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+        osc.start(t); osc.stop(t + 0.35);
+      } else if (type === 'footstep') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(80, t);
+        osc.frequency.exponentialRampToValueAtTime(50, t + 0.08);
+        g.gain.setValueAtTime(0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+        osc.start(t); osc.stop(t + 0.1);
+      } else if (type === 'win') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523, t);
+        osc.frequency.setValueAtTime(659, t + 0.15);
+        osc.frequency.setValueAtTime(784, t + 0.3);
+        g.gain.setValueAtTime(0.2, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+        osc.start(t); osc.stop(t + 0.6);
+      }
+    } catch (e) { /* abaikan */ }
+  }
+
+  // ============================================================
+  // HAPTIC
+  // ============================================================
+  function haptic(ms) {
+    if (!State.settings.haptic || State.settings.muted) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(ms || HAPTIC_MS);
+    } catch (e) { /* abaikan */ }
+  }
+
+  // ============================================================
+  // PERSISTENSI
+  // ============================================================
+  function safeGetItem(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeSetItem(key, val) {
+    try { localStorage.setItem(key, val); return true; } catch (e) {
+      showErrorBanner('Penyimpanan penuh. Progres tidak tersimpan. Reset data di Pengaturan.');
+      return false;
+    }
+  }
+
+  function saveState() {
+    if (!State.saveAllowed) return;
+    const data = {
+      unlockedChapter: State.unlockedChapter,
+      chapter: State.chapter,
+      totalTime: State.totalTime
+    };
+    safeSetItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function loadState() {
+    const raw = safeGetItem(STORAGE_KEY);
+    if (!raw) return;
+    try {
+      const data = JSON.parse(raw);
+      if (data && typeof data.unlockedChapter === 'number') {
+        State.unlockedChapter = clamp(data.unlockedChapter, 1, TOTAL_CHAPTERS);
+        State.chapter = clamp(data.chapter || 1, 1, TOTAL_CHAPTERS);
+        State.totalTime = typeof data.totalTime === 'number' ? data.totalTime : 0;
+      }
+    } catch (e) {
+      safeSetItem(STORAGE_KEY, '');
+    }
+  }
+
+  function saveSettings() {
+    safeSetItem(SETTINGS_KEY, JSON.stringify(State.settings));
+  }
+
+  function loadSettings() {
+    const raw = safeGetItem(SETTINGS_KEY);
+    if (!raw) return;
+    try {
+      const s = JSON.parse(raw);
+      if (s && typeof s === 'object') {
+        State.settings.music = s.music !== false;
+        State.settings.sfx = s.sfx !== false;
+        State.settings.volume = typeof s.volume === 'number' ? clamp(s.volume, 0, 1) : 0.7;
+        State.settings.difficulty = ['easy','normal','hard'].includes(s.difficulty) ? s.difficulty : 'normal';
+        State.settings.haptic = s.haptic !== false;
+        State.settings.muted = s.muted === true;
+      }
+    } catch (e) { /* abaikan */ }
+  }
+
+  function loadOnboarded() {
+    return safeGetItem(ONBOARD_KEY) === '1';
+  }
+
+  function setOnboarded() {
+    safeSetItem(ONBOARD_KEY, '1');
+    State.onboarded = true;
+  }
+
+  function resetAllData() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { localStorage.removeItem(SETTINGS_KEY); } catch (e) {}
+    try { localStorage.removeItem(ONBOARD_KEY); } catch (e) {}
+    State.unlockedChapter = 1;
+    State.chapter = 1;
+    State.totalTime = 0;
+    State.onboarded = false;
+    State.settings = { music: true, sfx: true, volume: 0.7, difficulty: 'normal', haptic: true, muted: false };
+    updateMenuStatus();
+    applySettingsToUI();
+    showErrorBanner('Data tersimpan sudah direset ke awal.');
+  }
+
+  // ============================================================
+  // PETA GENERATOR
+  // ============================================================
+  function generateMap(w, h) {
+    // grid 0 = walkable, 1 = wall
+    const grid = [];
+    for (let y = 0; y < h; y++) {
+      const row = [];
+      for (let x = 0; x < w; x++) {
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+          row.push(1);
+        } else if (x % 4 === 0 && y % 4 === 0 && x > 1 && y > 1 && x < w - 2 && y < h - 2) {
+          row.push(1);
+        } else {
+          row.push(0);
+        }
+      }
+      grid.push(row);
+    }
+    return grid;
+  }
+
+  function isWalkable(grid, col, row) {
+    if (row < 0 || row >= grid.length || col < 0 || col >= grid[0].length) return false;
+    return grid[row][col] === 0;
+  }
+
+  function tileToWorld(col, row) {
+    return { x: col * TILE + TILE / 2, y: row * TILE + TILE / 2 };
+  }
+
+  function worldToTile(x, y) {
+    return { col: Math.floor(x / TILE), row: Math.floor(y / TILE) };
+  }
+
+  // ============================================================
+  // GAME SETUP
+  // ============================================================
+  function initChapter(chapterNum) {
+    cleanupGame();
+    const cfg = CHAPTERS[chapterNum - 1];
+    State.chapter = chapterNum;
+    State.lanternaCollected = 0;
+    State.sanity = SANITY_MAX;
+    State.time = 0;
+    State.gameOver = false;
+    State.win = false;
+    State.paused = false;
+    State.running = true;
+    State.mapW = cfg.w;
+    State.mapH = cfg.h;
+    State.walls = generateMap(cfg.w, cfg.h);
+
+    // Player spawn
+    let spawnCol = 1, spawnRow = 1;
+    while (!isWalkable(State.walls, spawnCol, spawnRow)) {
+      spawnCol++;
+      if (spawnCol >= cfg.w - 1) { spawnCol = 1; spawnRow++; }
+    }
+    const spawn = tileToWorld(spawnCol, spawnRow);
+    State.player.x = spawn.x;
+    State.player.y = spawn.y;
+    State.player.vx = 0;
+    State.player.vy = 0;
+
+    // Lanterns: spread across walkable tiles, min distance from player
+    State.lanterns = [];
+    const walkable = [];
+    for (let r = 1; r < cfg.h - 1; r++) {
+      for (let c = 1; c < cfg.w - 1; c++) {
+        if (State.walls[r][c] === 0) {
+          const wp = tileToWorld(c, r);
+          if (dist(wp.x, wp.y, spawn.x, spawn.y) > TILE * 3) {
+            walkable.push({ col: c, row: r, x: wp.x, y: wp.y });
+          }
+        }
+      }
+    }
+    // shuffle
+    for (let i = walkable.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = walkable[i]; walkable[i] = walkable[j]; walkable[j] = tmp;
+    }
+    const count = Math.min(LANTERNS_PER_CHAPTER, walkable.length);
+    for (let i = 0; i < count; i++) {
+      State.lanterns.push({
+        x: walkable[i].x,
+        y: walkable[i].y,
+        collected: false,
+        pulse: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Shadows: spawn far from player
+    State.shadows = [];
+    const shadowCount = 1 + Math.floor(chapterNum / 2);
+    for (let i = 0; i < shadowCount && i < walkable.length; i++) {
+      let sp = walkable[walkable.length - 1 - i] || walkable[0];
+      // pastikan tidak terlalu dekat player
+      if (dist(sp.x, sp.y, spawn.x, spawn.y) < TILE * 4 && walkable.length > shadowCount + 2) {
+        sp = walkable[walkable.length - 2 - i] || sp;
+      }
+      State.shadows.push({ x: sp.x, y: sp.y, vx: 0, vy: 0, phase: Math.random() * 10 });
+    }
+
+    // HUD
+    updateHud();
+    showScreen('game');
+    els.touchControls.classList.add('visible');
+
+    State.lastTimestamp = 0;
+    State.rafId = requestAnimationFrame(loop);
+    saveState();
+    requestWakeLock();
+  }
+
+  function cleanupGame() {
+    if (State.rafId) {
+      cancelAnimationFrame(State.rafId);
+      State.rafId = 0;
+    }
+    State.running = false;
+    State.keys = {};
+    State.joystick.active = false;
+    State.joystick.pointerId = null;
+    State.joystick.dx = 0;
+    State.joystick.dy = 0;
+    State.touchActionPressed = false;
+    releaseWakeLock();
+  }
+
+  // ============================================================
+  // GAME LOOP
+  // ============================================================
+  function loop(ts) {
+    if (!State.running) return;
+    State.rafId = requestAnimationFrame(loop);
+
+    if (!State.lastTimestamp) State.lastTimestamp = ts;
+    let dt = (ts - State.lastTimestamp) / 1000;
+    State.lastTimestamp = ts;
+    dt = Math.min(dt, MAX_DT);
+
+    if (!State.paused && !State.gameOver && !State.win) {
+      update(dt);
+      State.time += dt;
+    }
+    render();
+  }
+
+  function update(dt) {
+    // Movement
+    const speed = PLAYER_SPEED;
+    let mx = 0, my = 0;
+
+    if (State.keys['ArrowLeft'] || State.keys['a'] || State.keys['A']) mx -= 1;
+    if (State.keys['ArrowRight'] || State.keys['d'] || State.keys['D']) mx += 1;
+    if (State.keys['ArrowUp'] || State.keys['w'] || State.keys['W']) my -= 1;
+    if (State.keys['ArrowDown'] || State.keys['s'] || State.keys['S']) my += 1;
+
+    if (State.joystick.active && (Math.abs(State.joystick.dx) > 0.15 || Math.abs(State.joystick.dy) > 0.15)) {
+      mx = State.joystick.dx;
+      my = State.joystick.dy;
+    }
+
+    const mag = Math.hypot(mx, my);
+    if (mag > 0) {
+      mx /= mag; my /= mag;
+      const nx = State.player.x + mx * speed * dt;
+      const ny = State.player.y + my * speed * dt;
+      // Collision with walls (simple circle vs tile)
+      if (canMoveTo(nx, State.player.y)) State.player.x = nx;
+      if (canMoveTo(State.player.x, ny)) State.player.y = ny;
+    }
+
+    // Lantern collection
+    for (let i = 0; i < State.lanterns.length; i++) {
+      const l = State.lanterns[i];
+      if (l.collected) continue;
+      const d = dist(State.player.x, State.player.y, l.x, l.y);
+      if (d < INTERACT_RANGE) {
+        const wantInteract = State.keys['e'] || State.keys['E'] || State.keys[' '] || State.touchActionPressed;
+        if (wantInteract) {
+          l.collected = true;
+          State.lanternaCollected++;
+          State.touchActionPressed = false;
+          playSfx('pickup');
+          haptic(20);
+          updateHud();
+          if (State.lanternaCollected >= LANTERNS_PER_CHAPTER) {
+            State.win = true;
+            playSfx('win');
+            State.saveAllowed = true;
+            showWinOverlay();
+          }
+        }
+      }
+    }
+
+    // Shadows chase player
+    const diff = DIFFICULTY[State.settings.difficulty] || DIFFICULTY.normal;
+    const shadowSpeed = (SHADOW_BASE_SPEED + SHADOW_SPEED_PER_LANTERN * State.lanternaCollected) * diff.speedMul;
+    let nearestShadowDist = Infinity;
+    for (const s of State.shadows) {
+      const dx = State.player.x - s.x;
+      const dy = State.player.y - s.y;
+      const d = Math.hypot(dx, dy);
+      if (d < nearestShadowDist) nearestShadowDist = d;
+      if (d > 1) {
+        const nx = s.x + (dx / d) * shadowSpeed * dt;
+        const ny = s.y + (dy / d) * shadowSpeed * dt;
+        if (canMoveTo(nx, s.y, SHADOW_RADIUS)) s.x = nx;
+        if (canMoveTo(s.x, ny, SHADOW_RADIUS)) s.y = ny;
+      }
+      s.phase += dt * 3;
+    }
+
+    // Sanity drain
+    let drain = nearestShadowDist < 100 ? SANITY_DRAIN_NEAR : SANITY_DRAIN_FAR;
+    drain *= diff.drainMul;
+    // Lanterns slow drain
+    const lanternBonus = State.lanternaCollected * 0.3;
+    drain = Math.max(0, drain - lanternBonus);
+
+    const lightRadius = LIGHT_RADIUS_BASE + LIGHT_RADIUS_PER_LANTERN * State.lanternaCollected;
+    if (nearestShadowDist > lightRadius * 0.8) {
+      drain = Math.min(drain, SANITY_REGEN * 0.5);
+      State.sanity = Math.min(SANITY_MAX, State.sanity + SANITY_REGEN * dt);
+    } else {
+      State.sanity -= drain * dt;
+    }
+
+    if (nearestShadowDist < SHADOW_RADIUS + PLAYER_RADIUS + 4) {
+      State.sanity -= 25 * dt;
+      haptic(30);
+    }
+
+    State.sanity = clamp(State.sanity, 0, SANITY_MAX);
+    updateHudSanity();
+
+    if (State.sanity <= 0 && !State.gameOver) {
+      State.gameOver = true;
+      State.running = false;
+      cleanupGame();
+      showGameOverOverlay();
+    }
+  }
+
+  function canMoveTo(x, y, radius) {
+    const r = radius || PLAYER_RADIUS;
+    const corners = [
+      { x: x - r, y: y - r },
+      { x: x + r, y: y - r },
+      { x: x - r, y: y + r },
+      { x: x + r, y: y + r }
+    ];
+    for (const c of corners) {
+      const t = worldToTile(c.x, c.y);
+      if (!isWalkable(State.walls, t.col, t.row)) return false;
+    }
+    return true;
+  }
+
+  // ============================================================
+  // RENDER
+  // ============================================================
+  function resizeCanvas() {
+    if (!els.canvas || !els.ctx) return;
+    const wrap = els.canvas.parentElement;
+    if (!wrap) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = wrap.getBoundingClientRect();
+    const w = rect.width || 320;
+    const h = rect.height || 240;
+    els.canvas.width = Math.floor(w * dpr);
+    els.canvas.height = Math.floor(h * dpr);
+    els.canvas.style.width = w + 'px';
+    els.canvas.style.height = h + 'px';
+    const ctx = els.ctx;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.scale(dpr, dpr);
+    State.viewW = w;
+    State.viewH = h;
+  }
+
+  function render() {
+    const ctx = els.ctx;
+    if (!ctx) return;
+    const vw = State.viewW || 320;
+    const vh = State.viewH || 240;
+    ctx.clearRect(0, 0, vw, vh);
+
+    // Background
+    ctx.fillStyle = '#0a0e0d';
+    ctx.fillRect(0, 0, vw, vh);
+
+    // Camera follows player, centered
+    const camX = State.player.x - vw / 2;
+    const camY = State.player.y - vh / 2;
+
+    ctx.save();
+    ctx.translate(-camX, -camY);
+
+    // Walls
+    const mapW = State.mapW, mapH = State.mapH;
+    for (let r = 0; r < mapH; r++) {
+      for (let c = 0; c < mapW; c++) {
+        if (State.walls[r][c] === 1) {
+          const wx = c * TILE;
+          const wy = r * TILE;
+          // cull offscreen
+          if (wx + TILE < camX - TILE || wx > camX + vw + TILE || wy + TILE < camY - TILE || wy > camY + vh + TILE) continue;
+          ctx.fillStyle = '#1a1f1c';
+          ctx.fillRect(wx, wy, TILE, TILE);
+          ctx.strokeStyle = '#252b26';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(wx + 0.5, wy + 0.5, TILE - 1, TILE - 1);
+        }
+      }
+    }
+
+    // Floor subtle grid
+    for (let r = 0; r < mapH; r++) {
+      for (let c = 0; c < mapW; c++) {
+        if (State.walls[r][c] === 0) {
+          const wx = c * TILE, wy = r * TILE;
+          if (wx + TILE < camX - TILE || wx > camX + vw + TILE || wy + TILE < camY - TILE || wy > camY + vh + TILE) continue;
+          ctx.strokeStyle = 'rgba(40,48,42,0.35)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(wx + 0.5, wy + 0.5, TILE - 1, TILE - 1);
+        }
+      }
+    }
+
+    // Lanterns
+    const t = performance.now() / 1000;
+    for (const l of State.lanterns) {
+      if (l.collected) continue;
+      l.pulse = (l.pulse || 0) + 0.02;
+      const pulse = 1 + Math.sin(t * 3 + l.pulse) * 0.15;
+      const glowR = LANTERN_RADIUS * 2.5 * pulse;
+      const grad = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, glowR);
+      grad.addColorStop(0, 'rgba(201,162,39,0.45)');
+      grad.addColorStop(1, 'rgba(201,162,39,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(l.x, l.y, glowR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#c9a227';
+      ctx.beginPath();
+      ctx.arc(l.x, l.y, LANTERN_RADIUS * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#f0d060';
+      ctx.beginPath();
+      ctx.arc(l.x - 2, l.y - 2, LANTERN_RADIUS * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Shadows
+    for (const s of State.shadows) {
+      const wobble = Math.sin(s.phase) * 3;
+      const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, SHADOW_RADIUS * 3);
+      grad.addColorStop(0, 'rgba(80,40,100,0.5)');
+      grad.addColorStop(1, 'rgba(80,40,100,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, SHADOW_RADIUS * 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(30,15,45,0.9)';
+      ctx.beginPath();
+      ctx.ellipse(s.x + wobble, s.y, SHADOW_RADIUS, SHADOW_RADIUS * 1.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(180,100,200,0.7)';
+      ctx.beginPath();
+      ctx.arc(s.x - 4, s.y - 3, 2, 0, Math.PI * 2);
+      ctx.arc(s.x + 4, s.y - 3, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Player
+    const px = State.player.x, py = State.player.y;
+    const lightRadius = LIGHT_RADIUS_BASE + LIGHT_RADIUS_PER_LANTERN * State.lanternaCollected;
+    const lightGrad = ctx.createRadialGradient(px, py, 0, px, py, lightRadius);
+    lightGrad.addColorStop(0, 'rgba(201,162,39,0.25)');
+    lightGrad.addColorStop(0.6, 'rgba(201,162,39,0.08)');
+    lightGrad.addColorStop(1, 'rgba(201,162,39,0)');
+    ctx.fillStyle = lightGrad;
+    ctx.beginPath();
+    ctx.arc(px, py, lightRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Player body
+    ctx.fillStyle = '#d8cba0';
+    ctx.beginPath();
+    ctx.arc(px, py, PLAYER_RADIUS, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#3a3f38';
+    ctx.beginPath();
+    ctx.arc(px, py, PLAYER_RADIUS * 0.55, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+
+    // Vignette when low sanity
+    if (State.sanity < 40) {
+      const intensity = (40 - State.sanity) / 40;
+      const vg = ctx.createRadialGradient(vw/2, vh/2, vw*0.3, vw/2, vh/2, vw*0.75);
+      vg.addColorStop(0, 'rgba(60,10,10,0)');
+      vg.addColorStop(1, 'rgba(60,10,10,' + (intensity * 0.6) + ')');
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, vw, vh);
+    }
+
+    // Interaction hint
+    for (const l of State.lanterns) {
+      if (l.collected) continue;
+      if (dist(px, py, l.x, l.y) < INTERACT_RANGE) {
+        ctx.fillStyle = 'rgba(240,208,96,0.9)';
+        ctx.font = '12px "SF Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('E', l.x, l.y - 22);
+        break;
+      }
+    }
+  }
+
+  // ============================================================
+  // HUD
+  // ============================================================
+  function updateHud() {
+    if (els.hudChapter) els.hudChapter.textContent = State.chapter + ' / ' + TOTAL_CHAPTERS;
+    if (els.hudLantern) els.hudLantern.textContent = State.lanternaCollected + ' / ' + LANTERNS_PER_CHAPTER;
+    updateHudSanity();
+  }
+
+  function updateHudSanity() {
+    if (!els.hudSanity) return;
+    els.hudSanity.textContent = Math.ceil(State.sanity);
+    els.hudSanity.classList.toggle('low', State.sanity < 35);
+  }
+
+  // ============================================================
+  // SCREEN & OVERLAY MANAGEMENT
+  // ============================================================
+  function showScreen(name) {
+    State.screen = name;
+    if (els.menuScreen) els.menuScreen.classList.toggle('active', name === 'menu');
+    if (els.gameScreen) els.gameScreen.classList.toggle('active', name === 'game');
+    if (name === 'game') {
+      requestAnimationFrame(function() {
+        resizeCanvas();
+      });
+    }
+  }
+
+  function hideAllOverlays() {
+    [els.pauseOverlay, els.settingsOverlay, els.helpOverlay, els.chapterOverlay, els.gameoverOverlay, els.winOverlay, els.endingOverlay].forEach(function(o) {
+      if (o) o.classList.remove('active');
+    });
+  }
+
+  function showOverlay(el) {
+    if (el) el.classList.add('active');
+  }
+
+  function updateMenuStatus() {
+    if (!els.menuStatus) return;
+    if (State.unlockedChapter > 1 || State.totalTime > 0) {
+      els.menuStatus.textContent = 'Progres: Bab ' + State.unlockedChapter + ' terbuka · Total ' + formatTime(State.totalTime);
+      if (els.continueChapter) els.continueChapter.textContent = 'Bab ' + State.chapter;
+    } else {
+      els.menuStatus.textContent = 'Belum ada progres tersimpan.';
+    }
+    if (els.btnContinue) {
+      els.btnContinue.disabled = State.unlockedChapter <= 1 && State.totalTime === 0;
+      els.btnContinue.style.opacity = els.btnContinue.disabled ? '0.4' : '1';
+    }
+  }
+
+  // ============================================================
+  // OVERLAY HANDLERS
+  // ============================================================
+  function showPause() {
+    if (!State.running || State.gameOver || State.win) return;
+    State.paused = true;
+    if (els.pauseOverlay) els.pauseOverlay.classList.add('active');
+    pauseAudio();
+  }
+
+  function hidePause() {
+    if (els.pauseOverlay) els.pauseOverlay.classList.remove('active');
+    State.paused = false;
+    resumeAudio();
+  }
+
+  function showGameOverOverlay() {
+    if (els.gameoverOverlay) els.gameoverOverlay.classList.add('active');
+    pauseAudio();
+  }
+
+  function showWinOverlay() {
+    if (els.winTime) els.winTime.textContent = formatTime(State.time);
+    if (els.winSanity) els.winSanity.textContent = Math.ceil(State.sanity);
+    if (els.winLanterns) els.winLanterns.textContent = State.lanternaCollected;
+    if (els.winOverlay) els.winOverlay.classList.add('active');
+    if (State.chapter >= TOTAL_CHAPTERS) {
+      if (els.btnNextChapter) els.btnNextChapter.textContent = 'Lihat Akhir';
+    }
+    pauseAudio();
+  }
+
+  function showEnding() {
+    if (els.endingTime) els.endingTime.textContent = formatTime(State.totalTime + State.time);
+    if (els.endingSanity) els.endingSanity.textContent = Math.ceil(State.sanity);
+    if (els.endingOverlay) els.endingOverlay.classList.add('active');
+  }
+
+  function showChapterIntro(chapterNum) {
+    const cfg = CHAPTERS[chapterNum - 1];
+    if (!cfg) return;
+    if (els.chapterNum) els.chapterNum.textContent = 'Bab ' + chapterNum;
+    if (els.chapterTitle) els.chapterTitle.innerHTML = cfg.title.replace(/(\w+)$/, '<em>$1</em>');
+    if (els.chapterDesc) els.chapterDesc.textContent = cfg.desc;
+    if (els.chapterOverlay) els.chapterOverlay.classList.add('active');
+    State.pendingChapterStart = true;
+    pauseAudio();
+  }
+
+  // ============================================================
+  // AUDIO PAUSE/RESUME
+  // ============================================================
+  function pauseAudio() {
+    if (State.audioCtx && State.audioCtx.state === 'running') {
+      try { State.audioCtx.suspend(); } catch (e) {}
+    }
+  }
+
+  function resumeAudio() {
+    if (State.audioCtx && State.audioCtx.state === 'suspended') {
+      State.audioCtx.resume().catch(function(){});
+    }
+  }
+
+  // ============================================================
+  // WAKE LOCK
+  // ============================================================
+  function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    try {
+      navigator.wakeLock.request('screen').then(function(sentinel) {
+        State.wakeLockSentinel = sentinel;
+        sentinel.addEventListener('release', function() {
+          State.wakeLockSentinel = null;
+        });
+      }).catch(function() {});
+    } catch (e) {}
+  }
+
+  function releaseWakeLock() {
+    if (State.wakeLockSentinel) {
+      try { State.wakeLockSentinel.release(); } catch (e) {}
+      State.wakeLockSentinel = null;
+    }
+  }
+
+  // ============================================================
+  // SETTINGS UI
+  // ============================================================
+  function applySettingsToUI() {
+    if (els.toggleMusic) els.toggleMusic.setAttribute('aria-checked', String(State.settings.music));
+    if (els.toggleSfx) els.toggleSfx.setAttribute('aria-checked', String(State.settings.sfx));
+    if (els.toggleHaptic) els.toggleHaptic.setAttribute('aria-checked', String(State.settings.haptic));
+    if (els.volumeSlider) els.volumeSlider.value = String(Math.round(State.settings.volume * 100));
+    els.diffBtns.forEach(function(b) {
+      b.setAttribute('aria-pressed', String(b.dataset.diff === State.settings.difficulty));
+    });
+    if (els.btnMute) els.btnMute.setAttribute('aria-pressed', String(State.settings.muted));
+    if (State.audioNodes.master) State.audioNodes.master.gain.value = State.settings.muted ? 0 : State.settings.volume;
+    if (State.audioNodes.music) State.audioNodes.music.gain.value = (State.settings.music && !State.settings.muted) ? 0.35 : 0;
+    if (State.audioNodes.sfx) State.audioNodes.sfx.gain.value = (State.settings.sfx && !State.settings.muted) ? 0.6 : 0;
+  }
+
+  // ============================================================
+  // FULLSCREEN
+  // ============================================================
+  function toggleFullscreen() {
+    try {
+      const doc = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        const req = doc.requestFullscreen || doc.webkitRequestFullscreen;
+        if (req) {
+          req.call(doc).catch(function() {
+            showErrorBanner('Layar penuh tidak didukung di browser ini.');
+          });
+        }
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) exit.call(document);
+      }
+    } catch (e) {
+      showErrorBanner('Layar penuh tidak tersedia.');
+    }
+  }
+
+  // ============================================================
+  // ORIENTATION
+  // ============================================================
+  function checkOrientation() {
+    if (!els.rotateOverlay) return;
+    const isGame = State.screen === 'game' && State.running;
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const showRotate = isGame && isPortrait && window.innerWidth < 600;
+    els.rotateOverlay.classList.toggle('visible', showRotate);
+  }
+
+  // ============================================================
+  // EVENT BINDING
+  // ============================================================
+  function bindEvents() {
+    // Start
+    if (els.btnStart) els.btnStart.addEventListener('click', function() {
+      initAudio(); resumeAudio();
+      startNewGame();
+    });
+
+    if (els.btnContinue) els.btnContinue.addEventListener('click', function() {
+      initAudio(); resumeAudio();
+      State.chapter = State.unlockedChapter;
+      startChapterFromMenu();
+    });
+
+    if (els.btnHowtoplay) els.btnHowtoplay.addEventListener('click', function() {
+      if (els.helpOverlay) els.helpOverlay.classList.add('active');
+    });
+
+    if (els.btnHelpClose) els.btnHelpClose.addEventListener('click', function() {
+      if (els.helpOverlay) els.helpOverlay.classList.remove('active');
+    });
+
+    if (els.btnSettingsMenu) els.btnSettingsMenu.addEventListener('click', function() {
+      applySettingsToUI();
+      if (els.settingsOverlay) els.settingsOverlay.classList.add('active');
+    });
+
+    if (els.btnSettingsClose) els.btnSettingsClose.addEventListener('click', function() {
+      if (els.settingsOverlay) els.settingsOverlay.classList.remove('active');
+      saveSettings();
+    });
+
+    if (els.btnResetData) els.btnResetData.addEventListener('click', function() {
+      resetAllData();
+      applySettingsToUI();
+    });
+
+    // Pause
+    if (els.btnPause) els.btnPause.addEventListener('click', function() {
+      if (State.paused) hidePause(); else showPause();
+    });
+
+    if (els.btnResume) els.btnResume.addEventListener('click', hidePause);
+
+    if (els.btnSettingsPause) els.btnSettingsPause.addEventListener('click', function() {
+      applySettingsToUI();
+      if (els.settingsOverlay) els.settingsOverlay.classList.add('active');
+    });
+
+    if (els.btnRestartPause) els.btnRestartPause.addEventListener('click', function() {
+      if (els.pauseOverlay) els.pauseOverlay.classList.remove('active');
+      initChapter(State.chapter);
+    });
+
+    if (els.btnExitPause) els.btnExitPause.addEventListener('click', function() {
+      hidePause();
+      exitToMenu();
+    });
+
+    // Mute
+    if (els.btnMute) els.btnMute.addEventListener('click', function() {
+      State.settings.muted = !State.settings.muted;
+      els.btnMute.setAttribute('aria-pressed', String(State.settings.muted));
+      applySettingsToUI();
+      saveSettings();
+    });
+
+    // Fullscreen
+    if (els.btnFullscreen) els.btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    // Chapter start
+    if (els.btnChapterStart) els.btnChapterStart.addEventListener('click', function() {
+      if (els.chapterOverlay) els.chapterOverlay.classList.remove('active');
+      State.pendingChapterStart = false;
+      initChapter(State.chapter);
+    });
+
+    // Retry
+    if (els.btnRetry) els.btnRetry.addEventListener('click', function() {
+      if (els.gameoverOverlay) els.gameoverOverlay.classList.remove('active');
+      initChapter(State.chapter);
+    });
+
+    if (els.btnGameoverMenu) els.btnGameoverMenu.addEventListener('click', function() {
+      if (els.gameoverOverlay) els.gameoverOverlay.classList.remove('active');
+      exitToMenu();
+    });
+
+    // Next chapter
+    if (els.btnNextChapter) els.btnNextChapter.addEventListener('click', function() {
+      if (els.winOverlay) els.winOverlay.classList.remove('active');
+      State.totalTime += State.time;
+      if (State.chapter >= TOTAL_CHAPTERS) {
+        showEnding();
+        cleanupGame();
+      } else {
+        State.chapter++;
+        State.unlockedChapter = Math.max(State.unlockedChapter, State.chapter);
+        saveState();
+        showChapterIntro(State.chapter);
+      }
+      updateMenuStatus();
+    });
+
+    if (els.btnWinMenu) els.btnWinMenu.addEventListener('click', function() {
+      if (els.winOverlay) els.winOverlay.classList.remove('active');
+      State.totalTime += State.time;
+      saveState();
+      exitToMenu();
+    });
+
+    if (els.btnEndingMenu) els.btnEndingMenu.addEventListener('click', function() {
+      if (els.endingOverlay) els.endingOverlay.classList.remove('active');
+      exitToMenu();
+    });
+
+    if (els.btnEndingRestart) els.btnEndingRestart.addEventListener('click', function() {
+      if (els.endingOverlay) els.endingOverlay.classList.remove('active');
+      State.chapter = 1;
+      State.unlockedChapter = 1;
+      State.totalTime = 0;
+      saveState();
+      initChapter(1);
+    });
+
+    // Toggles
+    if (els.toggleMusic) els.toggleMusic.addEventListener('click', function() {
+      State.settings.music = !State.settings.music;
+      els.toggleMusic.setAttribute('aria-checked', String(State.settings.music));
+      applySettingsToUI();
+      saveSettings();
+    });
+
+    if (els.toggleSfx) els.toggleSfx.addEventListener('click', function() {
+      State.settings.sfx = !State.settings.sfx;
+      els.toggleSfx.setAttribute('aria-checked', String(State.settings.sfx));
+      applySettingsToUI();
+      saveSettings();
+    });
+
+    if (els.toggleHaptic) els.toggleHaptic.addEventListener('click', function() {
+      State.settings.haptic = !State.settings.haptic;
+      els.toggleHaptic.setAttribute('aria-checked', String(State.settings.haptic));
+      saveSettings();
+    });
+
+    if (els.volumeSlider) els.volumeSlider.addEventListener('input', function() {
+      State.settings.volume = parseFloat(els.volumeSlider.value) / 100;
+      applySettingsToUI();
+      saveSettings();
+    });
+
+    els.diffBtns.forEach(function(b) {
+      b.addEventListener('click', function() {
+        State.settings.difficulty = b.dataset.diff;
+        applySettingsToUI();
+        saveSettings();
+      });
+    });
+
+    // Keyboard
+    window.addEventListener('keydown', function(e) {
+      // Onboarding
+      if (els.onboarding && els.onboarding.classList.contains('active')) {
+        if (e.key === 'Enter') {
+          const next = document.querySelector('[data-onboard="next"]:not(.hidden)');
+          if (next) next.click();
+        }
+        return;
+      }
+      State.keys[e.key] = true;
+      if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+        if (State.screen === 'game' && State.running) {
+          e.preventDefault();
+          if (State.paused) hidePause(); else showPause();
+        }
+      }
+      if (e.key === 'm' || e.key === 'M') {
+        if (State.settings) {
+          State.settings.muted = !State.settings.muted;
+          applySettingsToUI();
+          saveSettings();
+        }
+      }
+      if (e.key === 'f' || e.key === 'F') {
+        if (State.screen === 'game') toggleFullscreen();
+      }
+      if ((e.key === 'r' || e.key === 'R') && State.screen === 'game' && State.running && !State.gameOver && !State.win) {
+        if (window.confirm('Ulangi bab ini? Progres bab akan hilang.')) {
+          initChapter(State.chapter);
+        }
+      }
+      // Prevent scroll on arrow keys
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key) && State.screen === 'game') {
+        e.preventDefault();
+      }
+    });
+
+    window.addEventListener('keyup', function(e) {
+      State.keys[e.key] = false;
+    });
+
+    // Canvas interactions
+    if (els.canvas) {
+      els.canvas.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+      els.canvas.addEventListener('dragstart', function(e) { e.preventDefault(); });
+    }
+
+    // Touch joystick
+    if (els.joystick) {
+      els.joystick.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+        if (State.joystick.pointerId !== null) return;
+        State.joystick.active = true;
+        State.joystick.pointerId = e.pointerId;
+        const rect = els.joystick.getBoundingClientRect();
+        State.joystick.baseX = rect.left + rect.width / 2;
+        State.joystick.baseY = rect.top + rect.height / 2;
+        updateJoystick(e.clientX, e.clientY);
+        try { els.joystick.setPointerCapture(e.pointerId); } catch (ex) {}
+        haptic(8);
+      });
+      els.joystick.addEventListener('pointermove', function(e) {
+        if (e.pointerId !== State.joystick.pointerId) return;
+        e.preventDefault();
+        updateJoystick(e.clientX, e.clientY);
+      });
+      function releaseJoystick(e) {
+        if (e.pointerId !== State.joystick.pointerId) return;
+        State.joystick.active = false;
+        State.joystick.pointerId = null;
+        State.joystick.dx = 0;
+        State.joystick.dy = 0;
+        if (els.joystickKnob) els.joystickKnob.style.transform = 'translate(-50%, -50%)';
+        try { els.joystick.releasePointerCapture(e.pointerId); } catch (ex) {}
+      }
+      els.joystick.addEventListener('pointerup', releaseJoystick);
+      els.joystick.addEventListener('pointercancel', releaseJoystick);
+      els.joystick.addEventListener('lostpointercapture', releaseJoystick);
+    }
+
+    function updateJoystick(cx, cy) {
+      const maxR = 40;
+      let dx = cx - State.joystick.baseX;
+      let dy = cy - State.joystick.baseY;
+      const d = Math.hypot(dx, dy);
+      if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
+      State.joystick.dx = dx / maxR;
+      State.joystick.dy = dy / maxR;
+      if (els.joystickKnob) {
+        els.joystickKnob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
+      }
+    }
+
+    // Touch action button
+    if (els.touchActionBtn) {
+      els.touchActionBtn.addEventListener('pointerdown', function(e) {
+        e.preventDefault();
+        State.touchActionPressed = true;
+        els.touchActionBtn.classList.add('active');
+        haptic(15);
+      });
+      function releaseAction(e) {
+        State.touchActionPressed = false;
+        els.touchActionBtn.classList.remove('active');
+      }
+      els.touchActionBtn.addEventListener('pointerup', releaseAction);
+      els.touchActionBtn.addEventListener('pointercancel', releaseAction);
+      els.touchActionBtn.addEventListener('pointerleave', releaseAction);
+    }
+
+    // Visibility
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) {
+        if (State.running && !State.paused && !State.gameOver && !State.win) showPause();
+        pauseAudio();
+      } else {
+        resumeAudio();
+        if (!State.paused) resumeAudio();
+      }
+    });
+
+    window.addEventListener('blur', function() {
+      if (State.running && !State.paused && !State.gameOver && !State.win) showPause();
+    });
+
+    window.addEventListener('beforeunload', function(e) {
+      if (State.running && !State.gameOver && !State.win) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Resize debounce
+    let resizeTimer = 0;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function() {
+        resizeCanvas();
+        checkOrientation();
+      }, 150);
+    }
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', function() { setTimeout(onResize, 200); });
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+          resizeCanvas();
+          checkOrientation();
+        }, 150);
+      });
+    }
+
+    // Back button Android
+    try { history.pushState({ screen: 'menu' }, '', location.href); } catch (e) {}
+    window.addEventListener('popstate', function() {
+      if (State.screen === 'game' && State.running) {
+        if (!State.paused && !State.gameOver && !State.win) {
+          showPause();
+          try { history.pushState({ screen: 'game' }, '', location.href); } catch (e) {}
+        } else if (State.paused) {
+          hidePause();
+          try { history.pushState({ screen: 'game' }, '', location.href); } catch (e) {}
+        }
+      }
+    });
+
+    // Prevent double-tap zoom (touch)
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', function(e) {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) e.preventDefault();
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    // Disable pull-to-refresh
+    document.body.addEventListener('touchmove', function(e) {
+      if (e.touches.length === 1 && State.screen === 'game' && State.running) {
+        // allow only joystick (handled by touch-action: none)
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  // ============================================================
+  // START / EXIT
+  // ============================================================
+  function startNewGame() {
+    hideAllOverlays();
+    showScreen('game');
+    if (State.onboarded) {
+      showChapterIntro(1);
+    } else {
+      showOnboarding();
+    }
+  }
+
+  function startChapterFromMenu() {
+    hideAllOverlays();
+    showScreen('game');
+    showChapterIntro(State.chapter);
+  }
+
+  function exitToMenu() {
+    cleanupGame();
+    hideAllOverlays();
+    showScreen('menu');
+    els.touchControls.classList.remove('visible');
+    updateMenuStatus();
+    try { history.pushState({ screen: 'menu' }, '', location.href); } catch (e) {}
+  }
+
+  // ============================================================
+  // ONBOARDING
+  // ============================================================
+  function showOnboarding() {
+    if (!els.onboarding) return;
+    State.onboarded = true;
+    els.onboarding.classList.add('active');
+    // step 1 visible
+  }
+
+  function bindOnboarding() {
+    const steps = [els.onboarding ? $('onboard-step-1') : null, $('onboard-step-2'), $('onboard-step-3')];
+    let currentStep = 0;
+    function goToStep(idx) {
+      steps.forEach(function(s, i) { if (s) s.classList.toggle('hidden', i !== idx); });
+      currentStep = idx;
+    }
+    document.querySelectorAll('[data-onboard]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const action = btn.dataset.onboard;
+        if (action === 'next') {
+          if (currentStep < 2) goToStep(currentStep + 1);
+        } else if (action === 'skip') {
+          setOnboarded();
+          if (els.onboarding) els.onboarding.classList.remove('active');
+          showChapterIntro(1);
+        } else if (action === 'finish') {
+          setOnboarded();
+          if (els.onboarding) els.onboarding.classList.remove('active');
+          showChapterIntro(1);
+        }
+      });
+    });
+  }
+
+  // ============================================================
+  // INIT
+  // ============================================================
+  function init() {
+    cacheDom();
+    if (!els.ctx) {
+      showErrorBanner('Canvas tidak didukung. Buka dengan browser modern.');
+      return;
+    }
+    State.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    loadSettings();
+    loadState();
+    State.onboarded = loadOnboarded();
+    bindEvents();
+    bindOnboarding();
+    updateMenuStatus();
+    applySettingsToUI();
+    checkOrientation();
+    showScreen('menu');
+    // Resize canvas awal
+    resizeCanvas();
+
+    // Fullscreen change event
+    document.addEventListener('fullscreenchange', function() { setTimeout(resizeCanvas, 100); });
+    document.addEventListener('webkitfullscreenchange', function() { setTimeout(resizeCanvas, 100); });
+
+    // Error handling
+    window.addEventListener('error', function(e) {
+      if (State.running) {
+        try { cleanupGame(); } catch (ex) {}
+      }
+      showErrorBanner('Ada kesalahan teknis. Coba muat ulang halaman.');
+    });
+
+    // Save on unload
+    window.addEventListener('pagehide', function() {
+      if (State.screen === 'game' && State.running) {
+        State.totalTime += State.time;
+        saveState();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>
